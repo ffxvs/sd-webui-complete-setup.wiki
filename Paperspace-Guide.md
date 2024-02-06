@@ -14,10 +14,7 @@ Because Jupyterlab doesn't have a custom UI like Google Colab, to change value o
   2.1. [Webui](#21-webui)   
   2.2. [Extensions](#22-extensions)  
 3. [Models](#3-models)  
-   * [Install models from URL](#install-models-from-url)  
 4. [LoRA, Embedding, Upscaler and VAE](#4-lora-embedding-upscaler-and-vae)  
-   * [Resources List](#resources-list)  
-   * [Install Resources from URL](#install-resources-from-url)
 5. [Launch Webui](#5-launch-webui)  
 6. [Zip Outputs](#6-zip-outputs)
 
