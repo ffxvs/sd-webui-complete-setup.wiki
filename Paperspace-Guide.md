@@ -10,15 +10,15 @@ Because Jupyterlab doesn't have a custom UI like Google Colab, to change value o
   1.1. [Function and Data](#11-function-and-data)  
   1.2. [Dependencies](#12-dependencies)  
   1.3. [Shared Storage](#13-shared-storage)  
-2. [Setup Webui](#setup-webui)  
+2. [Setup Webui](#2-setup-webui)  
   2.1. [Extensions](#21-extensions)  
-3. [Models](#models)  
+3. [Models](#3-models)  
    * [Install models from URL](#install-models-from-url)  
 4. [LoRA, Embedding, Upscaler and VAE](#4-lora-embedding-upscaler-and-vae)  
    * [Resources List](#resources-list)  
    * [Install Resources from URL](#install-resources-from-url)
-5. [Launch Webui](#launch-webui)  
-6. [Zip Outputs](#zip-outputs)
+5. [Launch Webui](#5-launch-webui)  
+6. [Zip Outputs](#6.zip-outputs)
 
 ***
 
