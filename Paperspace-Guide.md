@@ -11,14 +11,15 @@ Because Jupyterlab doesn't have a custom UI like Google Colab, to change value o
   1.2. [Dependencies](#12-dependencies)  
   1.3. [Shared Storage](#13-shared-storage)  
 2. [Setup Webui](#2-setup-webui)  
-  2.1. [Extensions](#21-extensions)  
+  2.1. [Webui](#21-webui)   
+  2.2. [Extensions](#22-extensions)  
 3. [Models](#3-models)  
    * [Install models from URL](#install-models-from-url)  
 4. [LoRA, Embedding, Upscaler and VAE](#4-lora-embedding-upscaler-and-vae)  
    * [Resources List](#resources-list)  
    * [Install Resources from URL](#install-resources-from-url)
 5. [Launch Webui](#5-launch-webui)  
-6. [Zip Outputs](#6.zip-outputs)
+6. [Zip Outputs](#6-zip-outputs)
 
 ***
 
@@ -95,7 +96,8 @@ Create a shared storage directory. Shared storage stores models, embeddings, loR
 
 <br>
 
-## 2. Setup Webui  
+## 2. Setup Webui
+### 2.1 Webui  
 Install Stable Diffusion Webui. **It only needs to be run once the first time you use this notebook.**
 
 ### 2.2. Extensions
