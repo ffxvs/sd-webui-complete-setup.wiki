@@ -1,6 +1,6 @@
 Because Jupyterlab doesn't have a custom UI like Google Colab, to change value of the options we have to change them directly in the code. It looks complicated, but it's not difficult at all.  
 
-**<font color="red">!! DO NOT CHANGE ANY CODE BELOW THE `#######` LINE !!</font>**  
+**<font color="red">🔴 DO NOT CHANGE ANY CODE BELOW THE "#######" LINE</font>**  
 
 ### Tips
 * Use the triangle arrow button to the left of the cell title to show/hide the cell contents to make scrolling easier.
