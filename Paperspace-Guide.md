@@ -78,6 +78,8 @@ modelName = modelNameVersions[1]  # select version v1 from modelNameVersions
 ### Check for Updates
 Check the latest version of the notebook. If a new version is found, a download button will appear. Check the root directory to see the download.
 
+<br>
+
 ## 1. Requirements  
 ### 1.1. Function and Data  
 Contains functions and data needed to run all cells in the notebook. **Required every time you want to use the notebook** or more precisely when the kernel starts running. If the kernel is shut down or restarted, then this cell must be executed again.
