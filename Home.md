@@ -1,3 +1,3 @@
 ## User Guide
-* Paperspace Guide
+* [Paperspace Guide](https://github.com/ffxvs/sd-webui-complete-setup/wiki/Paperspace-Guide)
 * Runpod Guide
