@@ -25,7 +25,7 @@ Because Jupyterlab doesn't have a custom UI like Google Colab, to change value o
 * Use the Table of Contents in the left sidebar for easier navigation.
 * You can open the links provided for each model name, extension, or other resources to see more details.
 * Run cell with the play button in the toolbar.
-* Wait for the cell to finish executing until the green `Completed` message appears in the output.
+* Wait for the cell to finish executing until the **Completed message in green box** appears in the output.
 * Clear the output with `Clear Cell Output` or `Clear All Outputs` in the right click context menu.
 
 <br>
