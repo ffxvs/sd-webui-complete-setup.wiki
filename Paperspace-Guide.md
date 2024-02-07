@@ -124,7 +124,7 @@ Example :
 dreamShaperVersions = ['Select version...', 'v8', 'v8-inpainting']
 dreamShaper = dreamShaperVersions[0]
 ```
-**🔴 DO NOT MODIFY THE AVAILABLE VERSIONS INSIDE BRACKET**
+**🔴 DO NOT MODIFY THE AVAILABLE VERSIONS INSIDE THE BRACKET**
 
 `Select version...` : 0 or not downloaded  
 `v8` : 1  
@@ -170,7 +170,7 @@ otherLora = [
 ## 5. Launch Webui  
 * `darkTheme` : Enable dark theme by default
 * Optimization :  
-  * `xformers` : Improve memory consumption and speed signifacantly
+  * `xformers` : Improve memory consumption and speed signifacantly.
   * `medvram` : Makes the model consume less VRAM by splitting it into three parts. Lowers performance than xformers.
   * For `opt-sdp-attention` and `opt-sdp-no-mem-attention` set directly from webui settings.
 * ngrok (optional)  
