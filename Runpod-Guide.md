@@ -23,7 +23,7 @@ Because Jupyterlab doesn't have a custom UI like Google Colab, to change value o
 * Use the Table of Contents in the left sidebar for easier navigation.
 * You can open the links provided for each model name, extension, or other resources to see more details.
 * Run cell with the play button in the toolbar.
-* Wait for the cell to finish executing until the green `Completed` message appears in the output.
+* Wait for the cell to finish executing until the **Completed message in green box** appears in the output.
 * Clear the output with `Clear Cell Output` or `Clear Outputs of All Cell` in the right click context menu.
 * To download the images you generated, right click on the `outputs` folder then click `Download as an archive`.
 * If you are running **a newly created Pod**, run each necessary cell one by one.
