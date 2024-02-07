@@ -84,6 +84,12 @@ Check the latest version of the notebook. If a new version is found, a download 
 ### 1.1. Function and Data  
 Contains functions and data needed to run all cells in the notebook. **Required every time you want to use the notebook** or more precisely when the kernel starts running. If the kernel is shut down or restarted, then this cell must be executed again.
 
+* `civitaiToken`  
+Required to download models that require login. Sign up to [civitai.com](https://civitai.com), then go to [account settings](https://civitai.com/user/account). Scroll to API Keys then add API key. Save your API key somewhere. Copy it to `civitaiToken`. Example :  
+```python
+civitaiToken = 'your_civitai_api_key'
+```
+
 ### 1.2. Dependencies  
 Install required dependencies. **Required every time you start the machine**. Takes quite a long time.
 
