@@ -89,20 +89,24 @@ Check the latest version of the notebook. If a new version is found, a download 
 
 ## 1. Requirements  
 ### Variables and Functions  
-Contains variables and functions needed to run all cells in the notebook. **Required every time you want to use the notebook** or more precisely when the kernel starts running. If the kernel is shut down or restarted, then this cell must be executed again.
-
+Contains variables and functions needed to run all cells in the notebook. **Required every time you want to use the notebook** or more precisely when the kernel starts running. If the kernel is shut down or restarted, then this cell must be executed again.  
 * `civitaiToken`  
-Required to download models that require login. Sign up to [civitai.com](https://civitai.com), then go to [account settings](https://civitai.com/user/account). Scroll to API Keys then add API key. Save your API key somewhere. Copy it to `civitaiToken`. Example :  
-```python
-civitaiToken = 'your_civitai_api_key'
-```
+Some models hosted by Civitai require you to login to download.
+ Sign up to [civitai.com](https://civitai.com), then go to [account settings](https://civitai.com/user/account). Scroll to API Keys then add API key. Save your API key somewhere. Then paste it to `civitaiToken` inside Variables and Functions cell.  
+
+<br>
 
 ## 2. ControlNet
 
 <br>
 
-## 3. Models
-You can download several popular models from the notebooks. Divided into 4 categories, Anime/Cartoon/3D, General Purpose, Realistic, Woman. To download a model, select one of the provided model versions. Model versions are provided in `modelNameVersions`, ordered from left to right, starting from `0`.  
+## 3. Models 
+You can download several popular models from the notebooks. Divided into 4 categories, Anime/Cartoon/3D, General Purpose, Realistic, Woman. To download a model, select one of the provided model versions. Model versions are provided in `modelNameVersions`, ordered from left to right, starting from `0`. 
+Example :  
+```python
+civitaiToken = 'your_civitai_api_key'
+```
+
 Example :  
 ```python
 dreamShaperVersions = ['Select version...', 'v8', 'v8-inpainting']
