@@ -81,7 +81,7 @@ Contains functions and data needed to run all cells in the notebook. **Required 
 Install required dependencies. Most dependencies have been installed inside the docker image, especially large dependencies like Pytorch. So, this shouldn't take long. **Required every time you start the machine**.
 
 ### 1.3. Shared Storage  
-Create a shared storage directory. Shared storage stores models, embeddings, loRA, upscaler, VAE, outputs and configs. Shared storage can be used across notebooks in a project. It only needs to be run once the first time you use this notebook.  
+Create a shared storage directory. Shared storage stores models, embeddings, loRA, upscaler, VAE, outputs and configs. Shared storage can be used across notebooks in a project. I**t only needs to be run once the first time you use this notebook.**  
 
 <br>
 
