@@ -35,13 +35,6 @@ Boolean contains two values, **False** and **True**
 **True**  : `boolean[1]`  
 Example : 
 ```python
-controlNet = {
-    'canny': boolean[0],
-    'depth': boolean[1],
-    'inpaint': boolean[0]
-}
-# Download only depth for controlNet
-
 lcmLora = boolean[1]
 # Download LCM LoRA
 ```  
@@ -75,9 +68,9 @@ civitaiToken= 'your_civitai_token'
 Fill in the value based on the model versions provided in `modelNameVersions`, ordered from left to right, starting from `0`  
 Example :   
 ```python
-dreamShaperVersions = ['Select version...', 'v1', 'v2']
-dreamShaper = dreamShaperVersions[1]  
-# Download version v1 of DreamShaper
+dreamShaperVersions = ['Select version...', 'v8', 'v7']
+dreamShaper = dreamShaperVersions[2]  
+# Download version v7 of DreamShaper
 ```
 
 <br>
@@ -92,21 +85,39 @@ Check the latest version of the notebook. If a new version is found, a download 
 Contains variables and functions needed to run all cells in the notebook. **Required every time you want to use the notebook** or more precisely when the kernel starts running. If the kernel is shut down or restarted, then this cell must be executed again.  
 * `civitaiToken`  
 Some models hosted by Civitai require you to login to download.
- Sign up to [civitai.com](https://civitai.com), then go to [account settings](https://civitai.com/user/account). Scroll to API Keys then add API key. Save your API key somewhere. Then paste it to `civitaiToken` inside Variables and Functions cell.  
-
-<br>
-
-## 2. ControlNet
-
-<br>
-
-## 3. Models 
-You can download several popular models from the notebooks. Divided into 4 categories, Anime/Cartoon/3D, General Purpose, Realistic, Woman. To download a model, select one of the provided model versions. Model versions are provided in `modelNameVersions`, ordered from left to right, starting from `0`. 
+ Sign up to [civitai.com](https://civitai.com), then go to [account settings](https://civitai.com/user/account). Scroll to API Keys then add API key. Save your API key somewhere. Then paste it to `civitaiToken` inside this cell.  
 Example :  
 ```python
 civitaiToken = 'your_civitai_api_key'
 ```
 
+<br>
+
+## 2. ControlNet
+You can choose what controlNet models you want to download by simply changing boolean[0] to boolean[1]. There are also T2I-Adapter models for SD v1.5.
+
+Example :
+controlNet = {
+    'canny': boolean[0],
+    'depth': boolean[1],
+    'inpaint': boolean[0],
+    'openpose': boolean[1],
+    'tile': boolean[0]
+}
+# Download only depth and openpose models.  
+
+### Install from URL
+If you want to download other models, copy and paste the direct link of the model into bracket of `otherControlNet`. URLs are enclosed in single quotation marks `'` and separated by commas `,`.  
+Example :  
+```python
+otherControlNet = ['https://huggingface.co/lllyasviel/sd_control_collection/resolve/main/t2i-adapter_diffusers_xl_canny.safetensors']
+
+```
+
+<br>
+
+## 3. Models 
+You can download several popular models from the notebooks. Divided into 4 categories, Anime/Cartoon/3D, General Purpose, Realistic, Woman. To download a model, select one of the provided model versions. Model versions are provided in `modelNameVersions`, ordered from left to right, starting from `0`. 
 Example :  
 ```python
 dreamShaperVersions = ['Select version...', 'v8', 'v8-inpainting']
@@ -123,8 +134,8 @@ If we want to download the Dreamshaper version `v8`, change the value of `dreamS
 dreamShaper = dreamShaperVersions[1]
 ```
 
-### Install Models from URL
-If you want to download another model, copy and paste the direct link of the model into bracket of `otherModels`. URLs are enclosed in single quotation marks `'` and separated by commas `,`.  
+### Install from URL
+If you want to download other models, copy and paste the direct link of the model into bracket of `otherModels`. URLs are enclosed in single quotation marks `'` and separated by commas `,`.  
 Example :  
 ```python
 otherModels = ['https://huggingface.co/Lykon/DreamShaper/resolve/main/DreamShaper_8_pruned.safetensors']
@@ -139,9 +150,9 @@ otherModels = [
 
 ## 4. LoRA, Embedding, Upscaler and VAE  
 ### Resources List  
-There are several pre-installed resource lists that will be downloaded automatically. There are also several loRA, embedding, upscaler, and VAE available that might be useful for you. To download them, just change their value from `boolean[0]` to `boolean[1]`.
+There are several built-in resource lists that will be downloaded automatically. There are also several loRA, embedding, upscaler, and VAE available that might be useful for you. To download them, just change their value from `boolean[0]` to `boolean[1]`.
 
-### Install Resources from URL  
+### Install from URL  
 To download other resources, copy and paste the direct link into `otherLora` for Lora, `otherEmbeddings` for embedding, `otherUpscaler` for upscaler, and `otherVAE` for VAE. URLs are enclosed in single quotation marks `'` and separated by commas `,`.  
 Example :  
 ```python
