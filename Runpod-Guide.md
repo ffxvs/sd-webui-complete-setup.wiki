@@ -104,7 +104,7 @@ You can choose any extensions you want to install before launching webui. There 
 * `updateExts`  
 If you want to update built-in and selected extensions, change this option to `boolean[1]`.
 
-* **Install Extensions from URL**  
+* **Install Extensions from URLs**  
 You can install other extensions yourself by copying the github repository URL into bracket of `otherExtensions`.  
 Example :  
 ```python
