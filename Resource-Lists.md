@@ -97,6 +97,7 @@ civitaiToken = 'your_civitai_api_key'
 You can choose what controlNet models you want to download by simply changing boolean[0] to boolean[1]. There are also T2I-Adapter models for SD v1.5.
 
 Example :
+```python
 controlNet = {
     'canny': boolean[0],
     'depth': boolean[1],
@@ -104,7 +105,8 @@ controlNet = {
     'openpose': boolean[1],
     'tile': boolean[0]
 }
-# Download only depth and openpose models.  
+# Download only depth and openpose models
+```
 
 ### Install from URL
 If you want to download other models, copy and paste the direct link of the model into bracket of `otherControlNet`. URLs are enclosed in single quotation marks `'` and separated by commas `,`.  
