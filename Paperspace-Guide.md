@@ -1,3 +1,5 @@
+This guide is for `sd_webui_paperspace.ipynb` and `sd_webui_forge_paperspace.ipynb`.
+
 Because Jupyterlab doesn't have an input form like Google Colab, to change value of the options we have to change them directly in the code. It looks complicated, but it's not difficult at all.  
 
 **<font color="red">🔴 DO NOT CHANGE ANY CODE BELOW THE ####### LINE</font>**  
@@ -7,13 +9,13 @@ Because Jupyterlab doesn't have an input form like Google Colab, to change value
 * [Change the value of options](#change-the-value-of-options)
 * [Check for Updates](#check-for-updates)
 1. [Requirements ](#1-requirements)  
-  1.1. [Function and Data](#11-function-and-data)  
+  1.1. [Variables and Functions](#11-variables-and-functions)  
   1.2. [Dependencies](#12-dependencies)  
   1.3. [Shared Storage](#13-shared-storage)  
-2. [Setup Webui](#2-setup-webui)  
-  2.1. [Webui](#21-webui)   
+2. [Setup Web UI](#2-setup-web-ui)  
+  2.1. [Web UI](#21-web-ui)  
   2.2. [Extensions](#22-extensions)  
-3. [Launch Webui](#5-launch-webui)  
+3. [Launch Web UI](#3-launch-web-ui)  
 
 ***
 
@@ -24,6 +26,7 @@ Because Jupyterlab doesn't have an input form like Google Colab, to change value
 * Run cell with the play button in the toolbar or hotkey `shift`+`enter`.
 * Wait for the cell to finish executing until the **Completed message in green box** appears in the output.
 * Clear the output with `Clear Cell Outputs` or `Clear Outputs of All Cells` in the right click context menu.  
+* To download images you generated, right click on the `outputs` folder then click `Download as an Archive`.  
 
 <br>
 
@@ -37,7 +40,7 @@ Boolean contains two values, **False** and **True**
 Example : 
 ```python
 darkTheme = boolean[1]
-# Dark theme is enable
+# Enable Dark theme
 ```  
 
 ***
@@ -63,16 +66,6 @@ ngrokToken = 'your_ngrok_token'
 # User ngrok token
 ```  
 
-***
-
-* `modelName = modelNameVersions[0]`  
-Fill in the value based on the model versions provided in `modelNameVersions`, ordered from left to right, starting from `0`  
-Example :   
-```python
-modelNameVersions = ['Select version...', 'v1', 'v2']
-modelName = modelNameVersions[1]  # select version v1 from modelNameVersions
-```
-
 <br>
 
 ### Check for Updates
@@ -81,24 +74,27 @@ Check the latest version of the notebook. If a new version is found, a download 
 <br>
 
 ## 1. Requirements  
-### 1.1. Function and Data  
+### 1.1. Variables and Functions  
 Contains functions and data needed to run all cells in the notebook. **Required every time you want to use the notebook** or more precisely when the kernel starts running. If the kernel is shut down or restarted, then this cell must be executed again.
 
 ### 1.2. Dependencies  
-Install required dependencies. **Required every time you start the machine**. 
+Install required dependencies. Most dependencies have been installed inside the docker image, especially large dependencies like Pytorch. So, this shouldn't take long. **Required every time you start the machine**.
 
 ### 1.3. Shared Storage  
-Create a shared storage directory. Shared storage stores models, embeddings, loRA, upscaler, VAE, outputs and configs. Shared storage can be used across notebooks in one project. **It only needs to be run once the first time you use this notebook.**
+Create a shared storage directory. Shared storage stores models, embeddings, loRA, upscaler, VAE, outputs and configs. Shared storage can be used across notebooks in a project. It only needs to be run once the first time you use this notebook.  
 
 <br>
 
-## 2. Setup Webui
-### 2.1 Webui  
-Install Stable Diffusion Webui. **It only needs to be run once the first time you use this notebook.**
+## 2. Setup Web UI
+### 2.1 Web UI  
+Install Stable Diffusion Web UI/Forge. **It only needs to be run once the first time you use this notebook.**
+* `updateWebui` (only for Forge)  
+Since Forge still doesn't have fixed versioning, you can update the Web UI to get newer commits.
 
 ### 2.2. Extensions
-* **Extension List**  
-You can choose any extensions you want to install before launching webui. There are pre-installed extensions that will be installed automatically and several popular extensions that may be useful for you. To install an extension, just change the extension value from `boolean[0]` to `boolean[1]`. To update all extensions change `updateExts` value to `boolean[1]'.
+You can choose any extensions you want to install before launching webui. There are pre-installed extensions that will be installed automatically and several popular extensions that may be useful for you. To install an extension, just change the extension value from `boolean[0]` to `boolean[1]`. As for SD Web UI Forge, since that is a fork of Stable Diffusion Web UI, some extensions might not work properly. If you find any extension error, please report it to me on github.  
+* `updateExts`  
+If you want to update built-in and selected extensions, change this option to `boolean[1]`.
 
 * **Install Extensions from URL**  
 You can install other extensions yourself by copying the github repository URL into bracket of `otherExtensions`.  
@@ -114,14 +110,13 @@ otherExtensions = [
 
 <br>
 
-## 3. Launch Webui  
+## 3. Launch Web UI  
 * `darkTheme` : Enable dark theme by default
 * Optimization :  
-  * `xformers` : Improve memory consumption and speed signifacantly.
-  * `medvram` : Makes the model consume less VRAM by splitting it into three parts. Lowers performance than xformers.
-  * For `opt-sdp-attention` and `opt-sdp-no-mem-attention` set directly from webui settings.
+  * `xformers` is already installed.
+  * For `opt-sdp-attention` and `opt-sdp-no-mem-attention` set directly from Web UI settings.
 * ngrok (optional)  
-Proxy for stable connection. Register at [ngrok.com](https://ngrok.com). Open your dashboard, copy your authtoken to `ngrokToken`. Create a free ngrok domain then copy it into `ngrokDomain` without `https://`.
+Proxy for stable connection and static url. One of the advantages of having a static url is that you can use [State extensions](https://github.com/ilian6806/stable-diffusion-webui-state) properly because the parameters are stored in the subdomain that do not change. Register at [ngrok.com](https://ngrok.com). Open your dashboard, copy your authtoken to `ngrokToken`. Create a free ngrok domain then copy it into `ngrokDomain` without `https://`.
 Example :  
 ```python
 ngrokToken = 'your_ngrok_token'
