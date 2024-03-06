@@ -108,7 +108,7 @@ controlNet = {
 # Download only depth and openpose models
 ```
 
-### Install from URL
+### Install from URLs
 If you want to download other models, copy and paste the direct link of the model into bracket of `otherControlNet`. URLs are enclosed in single quotation marks `'` and separated by commas `,`.  
 Example :  
 ```python
@@ -136,7 +136,7 @@ If we want to download the Dreamshaper version `v8`, change the value of `dreamS
 dreamShaper = dreamShaperVersions[1]
 ```
 
-### Install from URL
+### Install from URLs
 If you want to download other models, copy and paste the direct link of the model into bracket of `otherModels`. URLs are enclosed in single quotation marks `'` and separated by commas `,`.  
 Example :  
 ```python
@@ -153,7 +153,7 @@ otherModels = [
 ## 4. LoRA, Embedding, Upscaler and VAE  
 There are several built-in resource lists that will be downloaded automatically. There are also several loRA, embedding, upscaler, and VAE available that might be useful for you. To download them, just change their value from `boolean[0]` to `boolean[1]`.
 
-### Install from URL  
+### Install from URLs  
 To download other resources, copy and paste the direct link into `otherLora` for Lora, `otherEmbeddings` for embedding, `otherUpscaler` for upscaler, and `otherVAE` for VAE. URLs are enclosed in single quotation marks `'` and separated by commas `,`.  
 Example :  
 ```python
