@@ -1,4 +1,4 @@
-This page is for `sd15_resource_lists.ipynb` and `sdxl_resource_lists.ipynb`.  
+This guide is for `sd15_resource_lists.ipynb` and `sdxl_resource_lists.ipynb`.  
 
 Because Jupyterlab doesn't have an input form like Google Colab, to change value of the options we have to change them directly in the code. It looks complicated, but it's not difficult at all.  
 
@@ -151,7 +151,6 @@ otherModels = [
 <br>
 
 ## 4. LoRA, Embedding, Upscaler and VAE  
-### Resources List  
 There are several built-in resource lists that will be downloaded automatically. There are also several loRA, embedding, upscaler, and VAE available that might be useful for you. To download them, just change their value from `boolean[0]` to `boolean[1]`.
 
 ### Install from URL  
