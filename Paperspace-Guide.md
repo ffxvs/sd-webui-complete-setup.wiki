@@ -112,7 +112,8 @@ otherExtensions = [
 
 ## 3. Launch Web UI  
 * `darkTheme` : Enable dark theme by default
-* Authentication : When you launch a Web UI on the internet, anyone can access it freely which can be harmful. It's recommended to enable authentication for security reasons.  
+* Authentication  
+When you launch a Web UI on the internet, anyone can access it freely which can be harmful. It's recommended to enable authentication for security reasons.  
 ```python
 username = 'your_username'
 password = 'your_password'
