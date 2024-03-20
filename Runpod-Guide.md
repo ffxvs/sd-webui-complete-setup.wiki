@@ -119,7 +119,13 @@ otherExtensions = [
 <br>
 
 ## 3. Launch Web UI  
-* `darkTheme` : Enable dark theme by default
+* `darkTheme` : Enable dark theme by default  
+* Authentication  
+When you launch a Web UI on the internet, anyone can access it freely which can be harmful. It's recommended to enable authentication for security reasons.  
+```python
+username = 'your_username'
+password = 'your_password'
+```
 * Optimization :  
   * `xformers` is already installed.
   * For `opt-sdp-attention` and `opt-sdp-no-mem-attention` set directly from webui settings.
