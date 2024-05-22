@@ -91,6 +91,14 @@ Install Stable Diffusion Web UI/Forge. **It only needs to be run once the first 
 * `updateWebui` (only for Forge)  
 Since Forge still doesn't have fixed versioning, you can update the Web UI to get newer commits.
 
+* `Temporary Storage`  
+On Paperspace's Pro plan, you will be given 15GB of free storage. More than that, you will be charge $0.29/GB/month. To avoid that, you can use this feature to store some resources (especially large models like SDXL and controlNet) in the temporary storage. When you stop the machine, all resources stored in temporary storage will be deleted. You can easily switch between shared storage and temporary storage by change their value. But when switching storage, all models in the directories you selected will be deleted and you need to download them again.
+  * `temp_sd15_models` : SD v1.5 models
+  * `temp_sdxl_models` : SDXL models
+  * `temp_controlnet_sd15` : ControlNet SD v1.5 models
+  * `temp_controlnet_sdxl` : ControlNet SDXL models
+  * `temp_preprocessor` : ControlNet preprocessor/annotator
+
 ### 2.2. Extensions
 You can choose any extensions you want to install before launching webui. There are pre-installed extensions that will be installed automatically and several popular extensions that may be useful for you. To install an extension, just change the extension value from `boolean[0]` to `boolean[1]`. As for SD Web UI Forge, since that is a fork of Stable Diffusion Web UI, some extensions might not work properly. If you find any extension error, please report it to me on github.  
 * `updateExts`  
