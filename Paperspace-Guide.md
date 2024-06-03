@@ -87,7 +87,7 @@ Create a shared storage directory. Shared storage stores models, embeddings, loR
 
 ## 2. Setup Web UI
 ### 2.1 Web UI  
-Install Stable Diffusion Web UI/Forge. **It only needs to be run once the first time you use this notebook.**
+Install/Update Stable Diffusion Web UI/Forge. **It only needs to be run once the first time you use this notebook.** Run it again to update the Web UI if there is a new version.  
 * `updateWebui` (only for Forge)  
 Since Forge still doesn't have fixed versioning, you can update the Web UI to get newer commits.
 
