@@ -95,7 +95,7 @@ Create a shared storage directory. Shared storage stores models, embeddings, loR
 
 ## 2. Setup Web UI
 ### 2.1 Web UI  
-Install Stable Diffusion Web UI/Forge. **Required every time you create a new Pod.** If you have an idle Pod, you don't need to run this cell again.  
+Install/Update Stable Diffusion Web UI/Forge. **Required every time you create a new Pod.** If you have an idle Pod, you don't need to run this cell again. Run it again to update the Web UI if there is a new version.  
 * `updateWebui` (only for Forge)  
 Since Forge still doesn't have fixed versioning, you can update the Web UI to get newer commits.
 
