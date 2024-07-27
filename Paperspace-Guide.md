@@ -88,8 +88,6 @@ Create a shared storage directory. Shared storage stores models, embeddings, loR
 ## 2. Setup Web UI
 ### 2.1 Web UI  
 Install/Update Stable Diffusion Web UI/Forge. **It only needs to be run once the first time you use this notebook.** Run it again to update the Web UI if there is a new version.  
-* `updateWebui` (only for Forge)  
-Since Forge still doesn't have fixed versioning, you can update the Web UI to get newer commits.
 
 * `Temporary Storage`  
 On Paperspace's Pro plan, you will be given 15GB of free storage. More than that, you will be charge $0.29/GB/month. To avoid that, you can use this feature to store some resources (especially large models like SDXL and controlNet) in the temporary storage. When you stop the machine, all resources stored in temporary storage will be deleted. You can easily switch between shared storage and temporary storage by change their value. But when switching storage, all models in the directories you selected will be deleted and you need to download them again.
