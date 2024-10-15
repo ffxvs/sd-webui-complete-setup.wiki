@@ -3,6 +3,7 @@
 ## Table of Contents
 * [Tips](#tips)
 * [Change the value of options](#change-the-value-of-options)
+* [Updating](#updating)
 1. [Requirements ](#1-requirements)  
    1.1. [Initialization](#11-initialization)  
    1.2. [WebUI Settings](#12-webui-settings)  
@@ -51,15 +52,30 @@ webUI.password = 'password'
 
 <br>
 
+## Updating
+To help you understand how the update process works, this project consists of :
+1. **Container**, contains the main dependencies to run Stable Diffusion, such as python, pytorch, xformers, cuda, jupyter lab, etc. For RunPod, the container will be updated automatically. While in Paperspace, because Paperspace caches the old container in their server, you have to create a new installation with specific container version. Which means that when there is a new version of the container, you have to update it manually by creating a new installation again. [For more details.](https://github.com/ffxvs/sd-webui-complete-setup/issues/18#issuecomment-2379419924)   
+2. **Notebooks**, to install/update WebUI and download the necessary resources. Notebooks will be updated automatically every time you start the machine. When there is a new version, your old notebook will be move to `old-notebooks` directory.
+3. **WebUI**, it will be updated every time you run cell `1.1. Initialization` in notebook setup.
+4. **Assets**, consists of modules for running notebooks and resource lists when you want to download models and others. Assets are also updated automatically when you start the machine.
+
+<br>
+
 ## 1. Requirements  
 ### 1.1. Initialization  
-Contains functions and data needed to run all cells in the notebook. **Required every time you want to use the notebook** or more precisely when the kernel starts running. If the kernel is shut down or restarted, then this cell must be executed again.
+**Required every time you start the machine/pod** or more precisely when the kernel starts running. If the kernel is shut down or restarted, then this cell must be executed again. This cell will update dependencies, create shared storage, install or update WebUI and download config files.
 
 ### 1.2. WebUI Settings  
-Install required dependencies. Most dependencies have been installed inside the docker image, especially large dependencies like Pytorch. So, this shouldn't take long. **Required every time you start the machine**.
+Manage API Keys, ngrok, custom configs and other settings.
+* `CivitAI API Key` : Some models hosted by CivitAI require you to login to download. Create an API key in [CivitAI user settings.](https://civitai.com/user/account)  
+* `HuggingFace Token` : If you want to download models from private repository in HuggingFace, you need access token. Create a token in [HuggingFace settings.](https://huggingface.co/settings/tokens)  
+* `Ngrok token and domain` : Proxy for stable connection and static url. One of the advantages of having a static url is that you can use [State extensions](https://github.com/ilian6806/stable-diffusion-webui-state) properly because the parameters are stored in the subdomain that do not change. Register at [ngrok](https://ngrok.com), then get your [authtoken](https://dashboard.ngrok.com/get-started/your-authtoken) and create a free [domain.](https://dashboard.ngrok.com/domains)  
+* `Custom configs` : Use your own `config.json` and `ui-config.json` and update them independently. The easiest way is to create a repo in GitHub then upload the configs there. After downloading the configs, don't forget to click the save button, otherwise the urls you input will be lost.
+* `Auto Update Forge` : Enable or disable the automatic update of Forge. Forge doesn't use tag versioning and updates can come daily. But an update could break something, so this setting might be useful. Default : `enabled`.  
+* `Enable Dark Theme` : Enable dark theme for WebUI. Default : `enabled`.  
 
 ### 1.3. Temporary Storage Settings (Paperspace Only)  
-Create a shared storage directory. Shared storage stores models, embeddings, loRA, upscaler, VAE, outputs and configs. Shared storage can be used across notebooks in a project. I**t only needs to be run once the first time you use this notebook.  
+Store your models, LoRA, controlNet and text encoder in temporary storage. **Settings will persist even if you restart the machine.** Paperspace's Pro give you 15GB of free storage. More than that, you will be charge $0.29/GB/month. To avoid that, you can use this feature to store some resources in the temporary storage. You can easily switch between shared storage and temporary storage. But when switching storage, all files in the selected directories will be deleted and you need to download them again.  
 
 <br>
 
