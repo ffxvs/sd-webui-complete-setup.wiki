@@ -1,18 +1,13 @@
-This guide is for `sd15_resource_lists.ipynb` and `sdxl_resource_lists.ipynb`.  
-
-Because Jupyterlab doesn't have an input form like Google Colab, to change value of the options we have to change them directly in the code. It looks complicated, but it's not difficult at all.  
-
-**<font color="red">🔴 DO NOT CHANGE ANY CODE BELOW THE ####### LINE</font>**  
+**This guide is for SD v1.5, SDXL, FLUX Resource lists.** 
 
 ## Table of Contents
 * [Tips](#tips)
 * [Change the value of options](#change-the-value-of-options)
-* [Check for Updates](#check-for-updates)
 1. [Requirements ](#1-requirements)  
-   * [Variables and Functions](#variables-and-functions)  
+   * [Initialization](#initialization)  
 2. [ControlNet](#2-controlnet)  
 3. [Models](#3-models)  
-4. [LoRA, Embedding, Upscaler and VAE](#4-lora-embedding-upscaler-and-vae)  
+4. [LoRA, Embedding, Upscaler, VAE, Text Encoder](#4-lora-embedding-upscaler-vae-text-encoder)  
 
 ***
 
@@ -33,10 +28,14 @@ When using this notebook you will often encounter several types of options whose
 Boolean contains two values, **False** and **True**  
 **False** : `boolean[0]`  
 **True**  : `boolean[1]`  
+
 Example : 
 ```python
-lcmLora = boolean[1]
-# Download LCM LoRA
+controlnet = {
+    'canny': boolean[0],
+    'depth': boolean[1]
+}
+# Download controlNet depth model
 ```  
 
 ***
@@ -52,49 +51,16 @@ otherModels = [
 # Download DreamShaper and Juggernaut models
 ```
 
-***
-
-* `option = ''`  
-Write string inside the single quotation marks `' '`  
-Example : 
-```python
-civitaiToken= 'your_civitai_token'
-# User civitAI token
-```  
-
-***
-
-* `modelName = modelNameVersions[0]`  
-Fill in the value based on the model versions provided in `modelNameVersions`, ordered from left to right, starting from `0`  
-Example :   
-```python
-dreamShaperVersions = ['Select version...', 'v8', 'v7']
-dreamShaper = dreamShaperVersions[2]  
-# Download version v7 of DreamShaper
-```
-
-<br>
-
-### Check for Updates
-Check the latest version of the notebook. If a new version is found, a download button will appear. Check the root directory to see the download.
-
 <br>
 
 ## 1. Requirements  
-### Variables and Functions  
-Contains variables and functions needed to run all cells in the notebook. **Required every time you want to use the notebook** or more precisely when the kernel starts running. If the kernel is shut down or restarted, then this cell must be executed again.  
-* `civitaiToken`  
-Some models hosted by Civitai require you to login to download.
- Sign up to [civitai.com](https://civitai.com), then go to [account settings](https://civitai.com/user/account). Scroll to API Keys then add API key. Save your API key somewhere. Then paste it to `civitaiToken` inside this cell.  
-Example :  
-```python
-civitaiToken = 'your_civitai_api_key'
-```
+### Initialization  
+**Required every time you start the machine/pod** or more precisely when the kernel starts running. If the kernel is shut down or restarted, then this cell must be executed again.  
 
 <br>
 
 ## 2. ControlNet
-You can choose what controlNet models you want to download by simply changing boolean[0] to boolean[1]. There are also T2I-Adapter models for SD v1.5.
+You can choose what controlNet models you want to download by simply changing `boolean[0]` to `boolean[1]`.
 
 Example :
 ```python
@@ -119,30 +85,15 @@ otherControlNet = ['https://huggingface.co/lllyasviel/sd_control_collection/reso
 <br>
 
 ## 3. Models 
-You can download several popular models from the notebooks. Divided into 4 categories, Anime/Cartoon/3D, General Purpose, Realistic, Woman. To download a model, select one of the provided model versions. Model versions are provided in `modelNameVersions`, ordered from left to right, starting from `0`. 
-Example :  
-```python
-dreamShaperVersions = ['Select version...', 'v8', 'v8-inpainting']
-dreamShaper = dreamShaperVersions[0]
-```
-**🔴 DO NOT MODIFY THE AVAILABLE VERSIONS INSIDE THE BRACKET**
-
-`Select version...` : 0 or not downloaded  
-`v8` : 1  
-`v8-inpainting` : 2  
-
-If we want to download the Dreamshaper version `v8`, change the value of `dreamShaper` to
-```python
-dreamShaper = dreamShaperVersions[1]
-```
+You can download several popular models from the notebooks. Divided into 4 categories, Anime/Cartoon/3D, General Purpose, Realistic, Woman.   
 
 ### Install from URLs
-If you want to download other models, copy and paste the direct link of the model into bracket of `otherModels`. URLs are enclosed in single quotation marks `'` and separated by commas `,`.  
+If you want to download other models, copy and paste the direct link of the model into bracket of `other_models`. URLs are enclosed in single quotation marks `'` and separated by commas `,`.  
 Example :  
 ```python
-otherModels = ['https://huggingface.co/Lykon/DreamShaper/resolve/main/DreamShaper_8_pruned.safetensors']
+other_models = ['https://huggingface.co/Lykon/DreamShaper/resolve/main/DreamShaper_8_pruned.safetensors']
 # or
-otherModels = [
+other_models = [
     'https://huggingface.co/Lykon/DreamShaper/resolve/main/DreamShaper_8_pruned.safetensors',
     'https://civitai.com/api/download/models/201259?type=Model&format=SafeTensor&size=pruned&fp=fp16'
 ]
@@ -151,15 +102,15 @@ otherModels = [
 <br>
 
 ## 4. LoRA, Embedding, Upscaler and VAE  
-There are several built-in resource lists that will be downloaded automatically. There are also several loRA, embedding, upscaler, and VAE available that might be useful for you. To download them, just change their value from `boolean[0]` to `boolean[1]`.
+There are several built-in resource lists that will be downloaded automatically. There are also several loRA, embedding, upscaler, VAE and text encoder available that might be useful for you.  
 
 ### Install from URLs  
-To download other resources, copy and paste the direct link into `otherLora` for Lora, `otherEmbeddings` for embedding, `otherUpscaler` for upscaler, and `otherVAE` for VAE. URLs are enclosed in single quotation marks `'` and separated by commas `,`.  
+To download other resources, copy and paste the direct link into the relevant brackets. URLs are enclosed in single quotation marks `'` and separated by commas `,`.  
 Example :  
 ```python
-otherLora = ['https://huggingface.co/ffxvs/lora-effects/resolve/main/background_details.safetensors']
+other.lora = ['https://huggingface.co/ffxvs/lora-effects/resolve/main/background_details.safetensors']
 # or
-otherLora = [
+other.lora = [
     'https://huggingface.co/ffxvs/lora-effects/resolve/main/background_details.safetensors',
     'https://huggingface.co/ffxvs/lora-effects/resolve/main/depth_of_field_slider.safetensors'
 ]
