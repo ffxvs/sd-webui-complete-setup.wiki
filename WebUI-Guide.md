@@ -8,9 +8,9 @@
    1.1. [Initialization](#11-initialization)  
    1.2. [WebUI Settings](#12-webui-settings)  
    1.3. [Temporary Storage Settings (Paperspace Only)](#13-temporary-storage-settings-paperspace-only)  
-2. [WebUI Extensions](#2-setup-web-ui)  
+2. [WebUI Extensions](#2-webui-extensions)  
    * [Extensions](#extensions)  
-   * [Install from URLs](#install-from-urls)
+   * [Install extensions from URLs](#install-extensions-from-urls)
 3. [Launch WebUI](#3-launch-webui)  
 
 ***
@@ -80,21 +80,20 @@ Store your models, LoRA, controlNet and text encoder in temporary storage. **Set
 <br>
 
 ## 2. WebUI Extensions
-Install/Update Stable Diffusion Web UI/Forge. **It only needs to be run once the first time you use this notebook.** Run it again to update the Web UI if there is a new version.  
 
-### 2.2. Extensions
-You can choose any extensions you want to install before launching webui. There are pre-installed extensions that will be installed automatically and several popular extensions that may be useful for you. To install an extension, just change the extension value from `boolean[0]` to `boolean[1]`. As for SD Web UI Forge, since that is a fork of Stable Diffusion Web UI, some extensions might not work properly. If you find any extension error, please report it to me on github.  
+### Extensions
+You can choose any extensions you want to install before launching WebUI. There are built-in extensions that will be installed automatically and several popular extensions that may be useful for you. As for Forge, some extensions might not work properly. If you find any extension error, please report it to me.  
 
-### Install Extensions from URLs**  
-You can install other extensions yourself by copying the github repository URL into bracket of `otherExtensions`.  
+### Install Extensions from URLs  
+You can install other extensions yourself by copying the github repository URL into bracket of `other_extensions`.  
 * `update_exts`  
-If you want to update built-in and selected extensions, change this option to `boolean[1]`.
+If you want to update the extensions in the bracket, change this option to `True`.
 
 Example :  
 ```python
-otherExtensions = ['https://github.com/Bing-su/adetailer']
+other_extensions = ['https://github.com/Bing-su/adetailer']
 # or
-otherExtensions = [
+other_extensions = [
     'https://github.com/Bing-su/adetailer',
     'https://github.com/continue-revolution/sd-webui-animatediff'
 ]
@@ -102,7 +101,7 @@ otherExtensions = [
 
 <br>
 
-## 3. Launch Web UI  
+## 3. Launch WebUI  
 * Authentication  
 When you launch a Web UI on the internet, anyone can access it freely which can be harmful. It's recommended to enable authentication for security reasons.  
 ```python
