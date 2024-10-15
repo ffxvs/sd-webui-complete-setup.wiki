@@ -1,4 +1,5 @@
-**This guide is for SD v1.5, SDXL, FLUX Resource lists.** 
+> [!NOTE]
+> **This guide is for SD v1.5, SDXL, FLUX Resource lists.** 
 
 ## Table of Contents
 * [Tips](#tips)
@@ -12,12 +13,13 @@
 ***
 
 ### Tips
-* Use the triangle arrow button to the left of the cell title to show/hide the cell contents to make scrolling easier.
-* Use the Table of Contents in the left sidebar for easier navigation.
-* You can open the links provided for each model name, loRA, and others to see more details.
-* Run cell with the play button in the toolbar or hotkey `shift`+`enter`.
-* Wait for the cell to finish executing until the **Completed message in green box** appears in the output.
-* Clear the output with `Clear Cell Outputs` or `Clear Outputs of All Cells` in the right click context menu.
+> [!TIP]
+> * Use the triangle arrow button to the left of the cell title to show/hide the cell contents to make scrolling easier.
+> * Use the Table of Contents in the left sidebar for easier navigation.
+> * You can open the links provided for each model name, loRA, and others to see more details.
+> * Run cell with the play button in the toolbar or hotkey `shift`+`enter`.
+> * Wait for the cell to finish executing until the **Completed message in green box** appears in the output.
+> * Clear the output with `Clear Cell Outputs` or `Clear Outputs of All Cells` in the right click context menu.
 
 <br>
 
