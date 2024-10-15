@@ -1,4 +1,5 @@
-**This guide is for Auto1111/Forge WebUI on Paperspace and RunPod**
+>[!NOTE]
+>**This guide is for Auto1111/Forge WebUI on Paperspace and RunPod**
 
 ## Table of Contents
 * [Tips](#tips)
@@ -16,13 +17,14 @@
 ***
 
 ### Tips
-* Use the triangle arrow button to the left of the cell title to show/hide the cell contents to make scrolling easier.
-* Use the Table of Contents in the left sidebar for easier navigation.
-* You can open the links provided for each model name, extension, or other resources to see more details.
-* Run cell with the play button in the toolbar or hotkey `shift`+`enter`.
-* Wait for the cell to finish executing until the **Completed message in green box** appears in the output.
-* Clear the output with `Clear Cell Outputs` or `Clear Outputs of All Cells` in the right click context menu.  
-* To download images you generated, right click on the `outputs` folder then click `Download as an Archive`.  
+>[!TIP]
+> * Use the triangle arrow button to the left of the cell title to show/hide the cell contents to make scrolling easier.
+> * Use the Table of Contents in the left sidebar for easier navigation.
+> * You can open the links provided for each model name, extension, or other resources to see more details.
+> * Run cell with the play button in the toolbar or hotkey `shift`+`enter`.
+> * Wait for the cell to finish executing until the **Completed message in green box** appears in the output.
+> * Clear the output with `Clear Cell Outputs` or `Clear Outputs of All Cells` in the right click context menu.  
+> * To download images you generated, right click on the `outputs` folder then click `Download as an Archive`.  
 
 <br>
 
@@ -67,12 +69,22 @@ To help you understand how the update process works, this project consists of :
 
 ### 1.2. WebUI Settings  
 Manage API Keys, ngrok, custom configs and other settings.
-* `CivitAI API Key` : Some models hosted by CivitAI require you to login to download. Create an API key in [CivitAI user settings.](https://civitai.com/user/account)  
-* `HuggingFace Token` : If you want to download models from private repository in HuggingFace, you need access token. Create a token in [HuggingFace settings.](https://huggingface.co/settings/tokens)  
-* `Ngrok token and domain` : Proxy for stable connection and static url. One of the advantages of having a static url is that you can use [State extensions](https://github.com/ilian6806/stable-diffusion-webui-state) properly because the parameters are stored in the subdomain that do not change. Register at [ngrok](https://ngrok.com), then get your [authtoken](https://dashboard.ngrok.com/get-started/your-authtoken) and create a free [domain.](https://dashboard.ngrok.com/domains)  
-* `Custom configs` : Use your own `config.json` and `ui-config.json` and update them independently. The easiest way is to create a repo in GitHub then upload the configs there. After downloading the configs, don't forget to click the save button, otherwise the urls you input will be lost.
-* `Auto Update Forge` : Enable or disable the automatic update of Forge. Forge doesn't use tag versioning and updates can come daily. But an update could break something, so this setting might be useful. Default : `enabled`.  
-* `Enable Dark Theme` : Enable dark theme for WebUI. Default : `enabled`.  
+* `CivitAI API Key`  
+Some models hosted by CivitAI require you to login to download. Create an API key in [CivitAI user settings.](https://civitai.com/user/account)  
+* `HuggingFace Token`  
+If you want to download models from private repository in HuggingFace, you need access token. Create a token in [HuggingFace settings.](https://huggingface.co/settings/tokens)  
+* `Ngrok token and domain`  
+Proxy for stable connection and static url. One of the advantages of having a static url is that you can use [State extensions](https://github.com/ilian6806/stable-diffusion-webui-state) properly because the parameters are stored in the subdomain that do not change. Register at [ngrok](https://ngrok.com), then get your [authtoken](https://dashboard.ngrok.com/get-started/your-authtoken) and create a free [domain.](https://dashboard.ngrok.com/domains)  
+ 
+>[!CAUTION]
+>Some users reported that using ngrok on **Paperspace** can get you banned. I don't recommend using ngrok on Paperspace. But, if you want to take the risk or have never had problems with ngrok before, go ahead.
+
+* `Custom configs`   
+Use your own `config.json` and `ui-config.json` and update them independently. The easiest way is to create a repo in GitHub then upload the configs there. After downloading the configs, don't forget to click the save button, otherwise the urls you input will be lost.
+* `Auto Update Forge`  
+Enable or disable the automatic update of Forge. Forge doesn't use tag versioning and updates can come daily. But an update could break something, so this setting might be useful. Default : `enabled`.  
+* `Enable Dark Theme`  
+Enable dark theme for WebUI. Default : `enabled`.  
 
 ### 1.3. Temporary Storage Settings (Paperspace Only)  
 Store your models, LoRA, controlNet and text encoder in temporary storage. **Settings will persist even if you restart the machine.** Paperspace's Pro give you 15GB of free storage. More than that, you will be charge $0.29/GB/month. To avoid that, you can use this feature to store some resources in the temporary storage. You can easily switch between shared storage and temporary storage. But when switching storage, all files in the selected directories will be deleted and you need to download them again.  
