@@ -101,7 +101,7 @@ other_models = [
 
 <br>
 
-## 4. LoRA, Embedding, Upscaler and VAE  
+## 4. LoRA, Embedding, Upscaler, VAE, Text Encoder  
 There are several built-in resource lists that will be downloaded automatically. There are also several loRA, embedding, upscaler, VAE and text encoder available that might be useful for you.  
 
 ### Install from URLs  
